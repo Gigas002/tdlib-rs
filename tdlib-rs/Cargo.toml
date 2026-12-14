@@ -34,7 +34,7 @@ serde_with = "3"
 [build-dependencies]
 tdlib-rs-gen = { workspace = true }
 tdlib-rs-parser = { workspace = true }
-system-deps = "9"
+system-deps = "10"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt"] }
