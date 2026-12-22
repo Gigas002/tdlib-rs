@@ -10,6 +10,8 @@ Here we write upgrading notes for brands. It's a team effort to make them as str
 
 ### Added
 
+- `execute`: run a request synchronously, without a client (`td_execute`), such as setting up the log before the first client is created.
+
 ### Changed
 
 - Upgraded TDLib to version `1.8.72`.

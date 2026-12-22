@@ -57,6 +57,26 @@ pub fn receive() -> Option<(Update, i32)> {
     None
 }
 
+/// Run a request synchronously, without a client, and return its response.
+///
+/// Only the methods whose TdLib documentation says "Can be called synchronously" work, such as
+/// `setLogStream`; any other returns an error. It lets TdLib's log be set up before the first
+/// client is created.
+pub fn execute(request: Value) -> Result<Value, types::Error> {
+    let Some(response) = tdjson::execute(request.to_string()) else {
+        return Err(types::Error {
+            code: 500,
+            message: "TdLib returned no response".into(),
+        });
+    };
+    let response: Value = serde_json::from_str(&response).unwrap();
+
+    if response["@type"] == "error" {
+        return Err(serde_json::from_value(response).unwrap());
+    }
+    Ok(response)
+}
+
 pub(crate) async fn send_request(client_id: i32, mut request: Value) -> Value {
     let extra = EXTRA_COUNTER.fetch_add(1, Ordering::Relaxed);
     request["@extra"] = serde_json::to_value(extra).unwrap();
